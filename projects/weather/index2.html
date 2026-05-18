@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%); min-height: 100vh; display: flex; flex-direction: column; align-items: center; color: #333; }
+    header { width: 100%; padding: 1rem 2rem; box-sizing: border-box; }
+    .back-btn { text-decoration: none; color: #333; font-weight: bold; }
+    .weather-card { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 20px; padding: 2rem; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); margin-top: 2rem; border: 1px solid rgba(255,255,255,0.4); }
+    .search-box { display: flex; margin-bottom: 2rem; }
+    .search-box input { flex: 1; padding: 0.8rem; border: none; border-radius: 20px 0 0 20px; outline: none; }
+    .search-box button { padding: 0.8rem 1.5rem; border: none; border-radius: 0 20px 20px 0; background: #333; color: white; cursor: pointer; }
+    .temp { font-size: 4rem; font-weight: bold; margin: 1rem 0; }
+    .city { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .desc { font-size: 1.2rem; opacity: 0.8; text-transform: capitalize; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../../projects.html" class="back-btn">← Back to Portfolio</a>
+  </header>
+  
+  <div class="weather-card">
+    <div class="search-box">
+      <input type="text" id="city-input" placeholder="Enter city name..." value="London">
+      <button onclick="getWeather()">Search</button>
+    </div>
+    
+    <div id="weather-info">
+      <div class="city" id="city-name">London, UK</div>
+      <div class="temp" id="temp">22°C</div>
+      <div class="desc" id="desc">Partly Cloudy</div>
+    </div>
+  </div>
+
+  <script>
+    // Using mock data for reliable demo
+    function getWeather() {
+      const city = document.getElementById('city-input').value;
+      if(!city) return;
+      
+      const temps = [15, 22, 28, 5, 32, -2];
+      const conditions = ["Sunny", "Rainy", "Cloudy", "Snow", "Clear", "Thunderstorm"];
+      
+      document.getElementById('city-name').textContent = city;
+      document.getElementById('temp').textContent = temps[Math.floor(Math.random() * temps.length)] + "°C";
+      document.getElementById('desc').textContent = conditions[Math.floor(Math.random() * conditions.length)];
+    }
+  </script>
+</body>
+</html>

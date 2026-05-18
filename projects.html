@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Projects</title>
+  <meta name="description" content="View my latest frontend development projects and portfolio pieces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Projects specific styles */
+    .projects-section {
+      padding-top: 120px;
+    }
+    
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      gap: var(--spacing-xl);
+      margin-top: var(--spacing-lg);
+    }
+    
+    .project-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 6px var(--shadow-color);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    }
+    
+    .project-card:hover, .project-card:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px var(--shadow-color);
+    }
+    
+    .project-img {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    
+    .project-content {
+      padding: var(--spacing-lg);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .project-title {
+      font-size: 1.25rem;
+      margin-bottom: var(--spacing-sm);
+    }
+    
+    .project-desc {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      margin-bottom: var(--spacing-md);
+      flex-grow: 1;
+    }
+    
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: var(--spacing-md);
+    }
+    
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      background-color: rgba(52, 152, 219, 0.1);
+      color: var(--primary-color);
+      border-radius: var(--radius-full);
+      font-weight: 600;
+    }
+    
+    .project-links {
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+    
+    .project-links a {
+      flex: 1;
+      text-align: center;
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--primary-color);
+    }
+    
+    .project-links .live-btn {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    
+    .project-links .live-btn:hover, .project-links .live-btn:focus {
+      background-color: transparent;
+      color: var(--primary-color);
+    }
+    
+    .project-links .code-btn {
+      background-color: transparent;
+      color: var(--primary-color);
+    }
+    
+    .project-links .code-btn:hover, .project-links .code-btn:focus {
+      background-color: var(--primary-color);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">MyPortfolio</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><button id="theme-toggle" style="padding: 0.3rem 0.6rem; border-radius: 50%; font-size: 1.2rem; border: none; cursor: pointer; background: transparent;" aria-label="Toggle dark mode">🌙</button></li>
+        </ul>
+      </nav>
+      <div class="hamburger" aria-label="Menu" role="button" tabindex="0" style="display:none;">
+        &#9776;
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section projects-section container" id="projects">
+      <h1 class="section-title">My Projects</h1>
+      
+      <div class="project-grid">
+        <!-- Project 1 -->
+        <article class="project-card reveal" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="E-Commerce Platform Interface" class="project-img" style="object-fit: cover;">
+          <div class="project-content">
+            <h2 class="project-title">E-Commerce Platform</h2>
+            <p class="project-desc">A fully responsive frontend for an e-commerce platform featuring product filtering, a shopping cart, and a seamless checkout experience.</p>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS Grid</span>
+              <span class="project-tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="projects/ecommerce/index.html" class="live-btn" aria-label="View live demo of E-Commerce Platform">Live Demo</a>
+              <a href="https://github.com/yourusername/ecommerce-platform" target="_blank" class="code-btn" aria-label="View source code of E-Commerce Platform">Source Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card reveal" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1592210454359-9043f067919b?w=800&q=80" alt="Weather Dashboard Interface" class="project-img" style="object-fit: cover;">
+          <div class="project-content">
+            <h2 class="project-title">Weather Dashboard</h2>
+            <p class="project-desc">An interactive weather application providing real-time forecasts and historical data using a public weather API.</p>
+            <div class="project-tags">
+              <span class="project-tag">API Integration</span>
+              <span class="project-tag">Flexbox</span>
+              <span class="project-tag">JS Async</span>
+            </div>
+            <div class="project-links">
+              <a href="projects/weather/index.html" class="live-btn" aria-label="View live demo of Weather Dashboard">Live Demo</a>
+              <a href="https://github.com/yourusername/weather-dashboard" target="_blank" class="code-btn" aria-label="View source code of Weather Dashboard">Source Code</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card reveal" tabindex="0">
+          <img src="images/task-management.png" alt="Task Management App Interface" class="project-img" style="object-fit: cover;">
+          <div class="project-content">
+            <h2 class="project-title">Task Management App</h2>
+            <p class="project-desc">A productivity tool designed to help users organize their daily tasks with drag-and-drop functionality and local storage.</p>
+            <div class="project-tags">
+              <span class="project-tag">HTML5 Drag & Drop</span>
+              <span class="project-tag">CSS Custom Properties</span>
+              <span class="project-tag">LocalStorage</span>
+            </div>
+            <div class="project-links">
+              <a href="projects/task-manager/index.html" class="live-btn" aria-label="View live demo of Task Management App">Live Demo</a>
+              <a href="https://github.com/yourusername/task-manager" target="_blank" class="code-btn" aria-label="View source code of Task Management App">Source Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="social-links">
+        <a href="#" aria-label="GitHub">GitHub</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>&copy; 2026 MyPortfolio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #fdfaf6; color: #4a4a4a; min-height: 100vh; }
+    header { padding: 1rem 2rem; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .back-btn { text-decoration: none; color: #4a4a4a; font-weight: bold; }
+    .container { max-width: 600px; margin: 3rem auto; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    h1 { text-align: center; color: #ff8b94; }
+    .input-group { display: flex; margin-bottom: 2rem; }
+    input { flex: 1; padding: 1rem; border: 2px solid #ffefe0; border-radius: 8px 0 0 8px; font-size: 1rem; outline: none; }
+    input:focus { border-color: #ff8b94; }
+    button { padding: 1rem 1.5rem; background: #ff8b94; color: white; border: none; border-radius: 0 8px 8px 0; font-weight: bold; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #ffefe0; margin-bottom: 0.5rem; border-radius: 8px; transition: 0.2s; }
+    li.completed { opacity: 0.6; text-decoration: line-through; }
+    .del-btn { background: #ff5e6c; padding: 0.5rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../../projects.html" class="back-btn">← Back to Portfolio</a>
+  </header>
+  
+  <div class="container">
+    <h1>My Tasks</h1>
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Add a new task..." onkeypress="if(event.key === 'Enter') addTask()">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem('demo-tasks')) || [
+      { text: "Review React concepts", completed: false },
+      { text: "Finish internship portfolio", completed: true }
+    ];
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      tasks.forEach((task, index) => {
+        list.innerHTML += `
+          <li class="${task.completed ? 'completed' : ''}" onclick="toggle(${index})">
+            <span>${task.text}</span>
+            <button class="del-btn" onclick="event.stopPropagation(); del(${index})">✕</button>
+          </li>
+        `;
+      });
+      localStorage.setItem('demo-tasks', JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      if (input.value.trim() !== '') {
+        tasks.push({ text: input.value, completed: false });
+        input.value = '';
+        renderTasks();
+      }
+    }
+
+    function toggle(index) {
+      tasks[index].completed = !tasks[index].completed;
+      renderTasks();
+    }
+
+    function del(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>

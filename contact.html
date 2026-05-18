@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Contact</title>
+  <meta name="description" content="Get in touch for collaborations, freelance projects, or opportunities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Contact specific styles */
+    .contact-section {
+      padding-top: 120px;
+      max-width: 800px;
+    }
+    
+    .contact-intro {
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      font-size: 1.125rem;
+    }
+    
+    .contact-form {
+      background-color: var(--card-bg);
+      padding: var(--spacing-xl);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px var(--shadow-color);
+    }
+    
+    .form-group {
+      margin-bottom: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .form-group label {
+      margin-bottom: var(--spacing-sm);
+      font-weight: 600;
+      color: var(--text-color);
+    }
+    
+    .form-control {
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-primary);
+      font-size: 1rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+    
+    textarea.form-control {
+      resize: vertical;
+      min-height: 150px;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.125rem;
+      margin-top: var(--spacing-sm);
+    }
+    
+    /* Invalid state styling for validation-ready visual feedback */
+    .form-control:user-invalid {
+      border-color: #e74c3c;
+    }
+    
+    .form-control:user-invalid:focus {
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">MyPortfolio</a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><button id="theme-toggle" style="padding: 0.3rem 0.6rem; border-radius: 50%; font-size: 1.2rem; border: none; cursor: pointer; background: transparent;" aria-label="Toggle dark mode">🌙</button></li>
+        </ul>
+      </nav>
+      <div class="hamburger" aria-label="Menu" role="button" tabindex="0" style="display:none;">
+        &#9776;
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section contact-section container" id="contact">
+      <h1 class="section-title">Get In Touch</h1>
+      <p class="contact-intro">I'm currently looking for new opportunities and collaborations. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+      
+      <form class="contact-form" action="#" method="POST" onsubmit="event.preventDefault(); alert('Form submitted successfully!');">
+        <div class="form-group">
+          <label for="name">Name <span aria-hidden="true" style="color: #e74c3c;">*</span></label>
+          <input type="text" id="name" name="name" class="form-control" required aria-required="true" placeholder="John Doe">
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email <span aria-hidden="true" style="color: #e74c3c;">*</span></label>
+          <input type="email" id="email" name="email" class="form-control" required aria-required="true" placeholder="john@example.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" class="form-control" placeholder="Project Inquiry">
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Message <span aria-hidden="true" style="color: #e74c3c;">*</span></label>
+          <textarea id="message" name="message" class="form-control" required aria-required="true" placeholder="Hello, I'd like to discuss..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="social-links">
+        <a href="#" aria-label="GitHub">GitHub</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Twitter">Twitter</a>
+      </div>
+      <p>&copy; 2026 MyPortfolio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
