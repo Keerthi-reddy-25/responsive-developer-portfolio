@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Setup GitHub Pages Configuration
         uses: actions/configure-pages@v5
